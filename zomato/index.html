@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zomato Clone - Food Delivery</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style type="text/css">
+        *{
+            margin: 0;padding: 0;box-sizing: border-box;
+            list-style: none;
+            text-decoration: none;
+            text-transform: capitalize;
+        }
+        body{
+            width: 100%;height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+        }
+        .header{
+            position: fixed;
+            top: 0;left: 0;
+            width: 100%;
+            padding: 0 10px;
+            background: rgb(32, 2, 2);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        .header.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        .header.scrolled .get-app,
+        .header.scrolled .links a {
+            color: #333;
+        }
+        .header.scrolled .menu-toggle,
+        .header.scrolled .close-menu {
+            color: #333;
+        }
+        .header.scrolled .get-app:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+        .header.scrolled .links a:hover {
+            color: #e23744;
+        }
+        .navbar{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;max-width: 1200px;
+            padding: 15px 0;
+            margin: 0 auto;
+        }
+        .navbar .get-app{
+            text-decoration: none;
+        }
+        .get-app{
+            font-size: 1.1rem;
+            color: white;
+            display: flex;
+            text-align: center;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        .get-app:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .navbar .links{
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        .navbar .links a{
+            color: rgb(255, 255, 255);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 8px 0;
+        }
+        .navbar .links a:hover {
+            color: #ff7e8b;
+        }
+
+        /* Hamburger Menu */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 5px;
+            transition: color 0.3s;
+        }
+
+        /* Mobile Styles */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            .navbar .links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: rgba(0, 0, 0, 0.95);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                justify-content: flex-start;
+                padding: 80px 20px 20px;
+                align-items: flex-start;
+                transition: right 0.3s ease;
+                z-index: 999;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+            }
+            
+            .navbar .links.active {
+                right: 0;
+            }
+            
+            .navbar .links li {
+                margin: 12px 0;
+                width: 100%;
+            }
+            
+            .navbar .links a {
+                display: block;
+                padding: 12px 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                width: 100%;
+            }
+            
+            .close-menu {
+                position: absolute;
+                top: 20px;
+                right: 20px;
+                color: white;
+                font-size: 1.8rem;
+                background: none;
+                border: none;
+                cursor: pointer;
+                padding: 5px;
+                transition: color 0.3s;
+            }
+            
+            /* Hide close button on desktop */
+            @media (min-width: 769px) {
+                .close-menu {
+                    display: none;
+                }
+            }
+            
+            /* Adjust scrolled header for mobile */
+            .header.scrolled .links {
+                background: rgba(255, 255, 255, 0.98);
+            }
+            .header.scrolled .links a {
+                color: #333;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Hero Section */
+        .hero{
+            width: 100%;height: 70vh;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            display: flex;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('81f3ff974d82520780078ba1cfbd453a1583259680.png');
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            margin-top: 70px;
+        }
+        .hero-content{
+            display: flex;
+            width: 100%;
+            text-align: center;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 0 20px;
+        }
+        .hero-content img{
+            width: 300px;
+            height: 60px;
+            margin-bottom: 20px;
+        }
+        .hero-content h1{
+            color: white;
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin: 20px 0 30px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        .search_container{
+            display: flex;
+            align-items: center;
+            background: white;
+            width: 100%;
+            max-width: 700px;
+            height: 3.5rem;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        .search_container .left-search, 
+        .search_container .right-search{
+            display: inline-flex;
+            padding: 0 20px;
+            align-items: center;
+            height: 100%;
+        }
+        .search_container .left-search{
+            border-right: 1px solid #e0e0e0;
+            width: 30%;
+        }
+        .search_container .right-search{
+            width: 70%;
+        }
+        .search_container input{
+            border: none;
+            outline: none;
+            background: transparent;
+            color: #333;
+            width: 100%;
+            font-size: 1rem;
+            padding: 0 10px;
+        }
+        .search_container .left-search i{
+            color: #ff7e8b;
+            font-size: 20px;
+        }
+        .search_container .right-search i{
+            color: #ff7e8b;
+            font-size: 20px;
+        }
+
+        /* Menu Section */
+        .menu-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* Header Styles */
+        .heading {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .heading h1 {
+            color: #e23744;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .heading p {
+            color: #686b78;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        /* Menu Card */
+        .menu-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #f0f0f0;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .dish-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #333;
+            margin-right: 10px;
+            line-height: 1.3;
+        }
+
+        .price {
+            font-weight: 600;
+            color: #e23744;
+            font-size: 1.2rem;
+            white-space: nowrap;
+        }
+
+        .description {
+            color: #686b78;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-height: 1.5;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: #48c479;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .rating-icon {
+            font-size: 0.8rem;
+        }
+
+        .veg-indicator {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 1px solid #48c479;
+            position: relative;
+        }
+
+        .veg-indicator::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #48c479;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .menu-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 20px;
+            }
+            
+            .heading h1 {
+                font-size: 2rem;
+            }
+
+            .heading p {
+                font-size: 1rem;
+            }
+            
+            .menu-container {
+                padding: 40px 15px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .heading h1 {
+                font-size: 1.8rem;
+            }
+            
+            .heading p {
+                font-size: 0.95rem;
+            }
+        }
+
+        /* Footer */
+        .footer{
+            width: 100%;
+            background: #f8f8f8;
+            border-top: 1px solid #eaeaea;
+        }
+        .footer .container{
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 20px 30px;
+        }
+        .footer-top{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .footer-top img{
+            width: 140px;
+        }
+        .footer-top .footer-btn{
+            display: flex;
+            gap: 10px;
+        }
+        .footer-top .footer-btn button{
+            padding: 10px 20px;
+            border: 1px solid #ddd;
+            outline: none;
+            background: white;
+            font-size: 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .footer-top .footer-btn button:hover {
+            border-color: #e23744;
+            color: #e23744;
+        }
+        .footer-links{
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+        .footer-links .column{
+            margin: 0 0 30px;
+            min-width: 200px;
+        }
+        .footer-links .column .col-links{
+            margin-top: 16px;
+        }
+        .footer-links .column .col-links li{
+            margin: 10px 0 ;
+        }
+        .footer-links .column .col-links li a{
+            color: #666;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        .footer-links .column .col-links li a:hover {
+            color: #e23744;
+        }
+        .footer-links .column div{
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .social-links a i{
+            padding: 8px;
+            color: white;
+            background: #333;
+            font-size: 18px;
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+        .social-links a i:hover {
+            background: #e23744;
+        }
+        .social-links li img{
+            width: 130px;
+            margin-top: 10px;
+        }
+        .footer-bottom{
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #eaeaea;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Collection Section */
+        .collections {
+            background: #f9f9f9;
+            padding: 60px 0;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            text-align: center;
+            color: #333;
+            font-weight: 700;
+        }
+
+        .collection-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .collections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .collection-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            border: 1px solid #f0f0f0;
+        }
+
+        .collection-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .collection-card .card-image {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .collection-card .card-content {
+            padding: 20px;
+        }
+
+        .collection-card .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .collection-card .card-description {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .collection-card .card-places {
+            display: flex;
+            align-items: center;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .collection-card .card-places i {
+            margin-right: 5px;
+            color: #ff4d4d;
+        }
+
+        /* App Section */
+        .app-section {
+            background: linear-gradient(135deg, #e23744 0%, #cb202d 100%);
+            color: white;
+            padding: 60px 0;
+            border-radius: 16px;
+            margin: 60px 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .app-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .app-section::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .app-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .app-info {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+        }
+
+        .app-info h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .app-info p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            max-width: 500px;
+            line-height: 1.6;
+        }
+
+        .app-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .app-btn {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 12px 20px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .app-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .app-btn i {
+            font-size: 1.8rem;
+            margin-right: 10px;
+        }
+
+        .app-btn-text {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .app-btn-text span:first-child {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .app-btn-text span:last-child {
+            font-size: 1.1rem;
+        }
+
+        .app-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .phone-mockup {
+            width: 280px;
+            height: 560px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 40px;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .phone-screen {
+            width: 260px;
+            height: 540px;
+            background: linear-gradient(to bottom, #291010, #330a0d);
+            border-radius: 30px;
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            overflow: hidden;
+        }
+
+        .phone-notch {
+            width: 160px;
+            height: 25px;
+            background: #fff;
+            border-radius: 0 0 15px 15px;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+        }
+
+        .screen-content {
+            padding: 40px 20px 20px;
+            color: white;
+            text-align: center;
+        }
+
+        .zomato-logo {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .screen-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .screen-content p {
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .restaurant-list {
+            margin-top: 20px;
+        }
+
+        .restaurant-item {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        .restaurant-icon {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 8px;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #e23744;
+            font-weight: bold;
+        }
+
+        .restaurant-info {
+            text-align: left;
+            flex: 1;
+        }
+
+        .restaurant-info h4 {
+            font-size: 0.9rem;
+            margin-bottom: 2px;
+        }
+
+        .restaurant-info p {
+            font-size: 0.7rem;
+            margin: 0;
+            opacity: 0.8;
+        }
+
+        .app-rating {
+            background: white;
+            color: #e23744;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .app-content {
+                flex-direction: column;
+            }
+            
+            .app-info, .app-image {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .app-buttons {
+                justify-content: center;
+            }
+            
+            .app-info h2 {
+                font-size: 2rem;
+            }
+            
+            .phone-mockup {
+                width: 240px;
+                height: 480px;
+            }
+            
+            .phone-screen {
+                width: 220px;
+                height: 460px;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .collections {
+                padding: 40px 0;
+            }
+            
+            .app-section {
+                margin: 40px 15px;
+                padding: 40px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .app-section {
+                padding: 30px 0;
+            }
+            
+            .app-info h2 {
+                font-size: 1.8rem;
+            }
+            
+            .app-btn {
+                padding: 10px 15px;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .phone-mockup {
+                width: 200px;
+                height: 400px;
+            }
+            
+            .phone-screen {
+                width: 180px;
+                height: 380px;
+            }
+            
+            .screen-content {
+                padding: 30px 15px 15px;
+            }
+            
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .search_container {
+                flex-direction: column;
+                height: auto;
+            }
+            
+            .search_container .left-search,
+            .search_container .right-search {
+                width: 100%;
+                padding: 15px;
+                border-right: none;
+                border-bottom: 1px solid #e0e0e0;
+            }
+            
+            .search_container .right-search {
+                border-bottom: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header" id="header">
+        <nav class="navbar">
+            <a href="" class="get-app">Get App</a>
+            <button class="menu-toggle" id="menuToggle">
+                <i class='bx bx-menu'></i>
+            </button>
+            <ul class="links" id="navLinks">
+                <button class="close-menu" id="closeMenu">
+                    <i class='bx bx-x'></i>
+                </button>
+                <li><a href="">Investors Relations</a></li>
+                <li><a href="">Add restaurant</a></li>
+                <li><a href="">Login</a></li>
+                <li><a href="">Sign Up</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <img src="https://b.zmtcdn.com/web_assets/8313a97515fcb0447d2d77c276532a511583262271.png" alt="Zomato Logo">
+            <h1>Discover The Best Food & Drinks</h1>
+            <div class="search_container">
+                <div class="left-search">
+                    <i class='bx bx-map-pin'></i>
+                    <input type="text" placeholder="Location">
+                </div>
+                <div class="right-search">
+                    <i class='bx bx-search-alt-2'></i>
+                    <input type="text" placeholder="Search for restaurants, cuisine or a dish">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="menu-container">
+        <div class="heading">
+            <h1>Delicious Dishes</h1>
+            <p>Explore our menu and discover your next favorite meal</p>
+        </div>
+
+        <div class="menu-grid">
+            <!-- Menu Card 1 -->
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Pizza" class="card-image">
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3 class="dish-name">Margherita Pizza</h3>
+                        <span class="price">₹399</span>
+                    </div>
+                    <p class="description">Classic delight with 100% real mozzarella cheese and tangy tomato sauce on a thin crust.</p>
+                    <div class="card-footer">
+                        <div class="rating">
+                            <span class="rating-icon">★</span>
+                            <span>4.2</span>
+                        </div>
+                       
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Card 2 -->
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Burger" class="card-image">
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3 class="dish-name">Cheese Burger</h3>
+                        <span class="price">₹249</span>
+                    </div>
+                    <p class="description">Juicy beef patty with melted cheese, fresh lettuce, tomatoes, and special sauce in a soft bun.</p>
+                    <div class="card-footer">
+                        <div class="rating">
+                            <span class="rating-icon">★</span>
+                            <span>4.5</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Card 3 -->
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1598866594230-a7c12756260f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Pasta" class="card-image">
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3 class="dish-name">Creamy Alfredo Pasta</h3>
+                        <span class="price">₹299</span>
+                    </div>
+                    <p class="description">Rich and creamy pasta with parmesan cheese, garlic sauce, and fresh herbs.</p>
+                    <div class="card-footer">
+                        <div class="rating">
+                            <span class="rating-icon">★</span>
+                            <span>4.3</span>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Card 4 -->
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Pancakes" class="card-image">
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3 class="dish-name">Blueberry Pancakes</h3>
+                        <span class="price">₹199</span>
+                    </div>
+                    <p class="description">Fluffy pancakes topped with fresh blueberries, maple syrup, and a dusting of powdered sugar.</p>
+                    <div class="card-footer">
+                        <div class="rating">
+                            <span class="rating-icon">★</span>
+                            <span>4.7</span>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Menu Card 5 -->
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Pizza" class="card-image">
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3 class="dish-name">Pepperoni Pizza</h3>
+                        <span class="price">₹449</span>
+                    </div>
+                    <p class="description">Spicy pepperoni slices with mozzarella cheese and tomato sauce on a crispy crust.</p>
+                    <div class="card-footer">
+                        <div class="rating">
+                            <span class="rating-icon">★</span>
+                            <span>4.4</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Card 6 -->
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Salad" class="card-image">
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3 class="dish-name">Caesar Salad</h3>
+                        <span class="price">₹179</span>
+                    </div>
+                    <p class="description">Fresh romaine lettuce with parmesan cheese, croutons, and classic Caesar dressing.</p>
+                    <div class="card-footer">
+                        <div class="rating">
+                            <span class="rating-icon">★</span>
+                            <span>4.1</span>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="collections">
+        <div class="collection-container">
+            <h2 class="section-title">Collections</h2>
+            <div class="collections-grid">
+                <div class="collection-card">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Trending This Week" class="card-image">
+                    <div class="card-content">
+                        <h3 class="card-title">Trending This Week</h3>
+                        <p class="card-description">Most popular restaurants in town this week</p>
+                        <div class="card-places">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>15 Places</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="collection-card">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Best Cafes" class="card-image">
+                    <div class="card-content">
+                        <h3 class="card-title">Best Cafes</h3>
+                        <p class="card-description">Great places for coffee and conversations</p>
+                        <div class="card-places">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>22 Places</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="collection-card">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Pizza Places" class="card-image">
+                    <div class="card-content">
+                        <h3 class="card-title">Pizza Places</h3>
+                        <p class="card-description">Satisfy your pizza cravings at these spots</p>
+                        <div class="card-places">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>18 Places</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="collection-card">
+                    <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Sushi & Japanese" class="card-image">
+                    <div class="card-content">
+                        <h3 class="card-title">Sushi & Japanese</h3>
+                        <p class="card-description">Authentic Japanese cuisine and sushi bars</p>
+                        <div class="card-places">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>12 Places</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="app-section">
+        <div class="app-content">
+            <div class="app-info">
+                <h2>Get the Zomato App</h2>
+                <p>We will send you a link, open it on your phone to download the app. Discover the best food & drinks in your city with Zomato.</p>
+                <div class="app-buttons">
+                    <a href="#" class="app-btn">
+                        <i class="fab fa-apple"></i>
+                        <div class="app-btn-text">
+                            <span>Download on the</span>
+                            <span>App Store</span>
+                        </div>
+                    </a>
+                    <a href="#" class="app-btn">
+                        <i class="fab fa-google-play"></i>
+                        <div class="app-btn-text">
+                            <span>Get it on</span>
+                            <span>Google Play</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="app-image">
+                <div class="phone-mockup">
+                    <div class="phone-notch"></div>
+                    <div class="phone-screen">
+                        <div class="screen-content">
+                            <div class="zomato-logo">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <h3>Zomato</h3>
+                            <p>Discover the best food around you</p>
+                            
+                            <div class="restaurant-list">
+                                <div class="restaurant-item">
+                                    <div class="restaurant-icon">B</div>
+                                    <div class="restaurant-info">
+                                        <h4>Burger Palace</h4>
+                                        <p>American • $$</p>
+                                    </div>
+                                    <div class="app-rating">4.2</div>
+                                </div>
+                                <div class="restaurant-item">
+                                    <div class="restaurant-icon">P</div>
+                                    <div class="restaurant-info">
+                                        <h4>Pizza Corner</h4>
+                                        <p>Italian • $$</p>
+                                    </div>
+                                    <div class="app-rating">4.5</div>
+                                </div>
+                                <div class="restaurant-item">
+                                    <div class="restaurant-icon">S</div>
+                                    <div class="restaurant-info">
+                                        <h4>Sushi House</h4>
+                                        <p>Japanese • $$$</p>
+                                    </div>
+                                    <div class="app-rating">4.7</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <img src="https://b.zmtcdn.com/web_assets/b40b97e677bc7b2ca77c58c61db266fe1603954218.png" alt="Zomato Logo">
+                <div class="footer-btn">
+                    <button>India</button>
+                    <button>English</button>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <div class="column">
+                    <div>About Zomato</div>
+                    <ul class="col-links">
+                        <li><a href="">Who we are</a></li>
+                        <li><a href="">Blog</a></li>
+                        <li><a href="">Work with us</a></li>
+                        <li><a href="">Investor Relations</a></li>
+                        <li><a href="">Report Fraud</a></li>
+                        <li><a href="">Press Kit</a></li>
+                        <li><a href="">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="column">
+                    <div>Zomaverse</div>
+                    <ul class="col-links">
+                        <li><a href="">Zomato</a></li>
+                        <li><a href="">Blinkit</a></li>
+                        <li><a href="">Feeding India</a></li>
+                        <li><a href="">Hyperpure</a></li>
+                        <li><a href="">Zomato Land</a></li>
+                    </ul>
+                </div>
+
+                <div class="column">
+                    <div>For Restaurants</div>
+                    <ul class="col-links">
+                        <li><a href="">Partner With Us</a></li>
+                        <li><a href="">Apps For You</a></li>
+                    </ul>
+                </div>
+
+                <div class="column">
+                    <div>Learn More</div>
+                    <ul class="col-links">
+                        <li><a href="">Privacy</a></li>
+                        <li><a href="">Security</a></li>
+                        <li><a href="">Terms</a></li>
+                        <li><a href="">Sitemap</a></li>
+                    </ul>
+                </div>
+
+                <div class="column">
+                    <div>Follow Us</div>
+                    <ul class="social-links">
+                        <a href=""><i class='bx bxl-facebook-circle'></i></a>
+                        <a href=""><i class='bx bxl-twitter'></i></a>
+                        <a href=""><i class='bx bxl-instagram'></i></a>
+                        <a href=""><i class='bx bxl-youtube'></i></a>
+                        <li><img src="https://b.zmtcdn.com/data/webuikit/23e930757c3df49840c482a8638bf5c31556001144.png" alt="App Store"></li>
+                        <li><img src="https://b.zmtcdn.com/data/webuikit/9f0c85a5e33adb783fa0aef667075f9e1556003622.png" alt="Google Play"></li>
+                    </ul>
+                </div>
+            </div>
+            <hr>
+            <div class="footer-bottom">
+                <p>By continuing past this page, you agree to our Terms of Service, Cookie Policy, Privacy Policy and Content Policies. All trademarks are properties of their respective owners. 2008-2023 © Zomato™ Ltd. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced JavaScript for mobile menu
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        const closeMenu = document.getElementById('closeMenu');
+        const header = document.getElementById('header');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling when menu is open
+        });
+
+        closeMenu.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+            document.body.style.overflow = 'auto'; // Restore scrolling
+        });
+
+        // Close menu when clicking on a link
+        const navItems = navLinks.querySelectorAll('a');
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!navLinks.contains(e.target) && !menuToggle.contains(e.target) && navLinks.classList.contains('active')) {
+                navLinks.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Hide close button on desktop
+        function handleResize() {
+            if (window.innerWidth > 768) {
+                closeMenu.style.display = 'none';
+            } else {
+                closeMenu.style.display = 'block';
+            }
+        }
+
+        // Initial check
+        handleResize();
+        
+        // Listen for window resize
+        window.addEventListener('resize', handleResize);
+
+        // Scrolled header effect
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
